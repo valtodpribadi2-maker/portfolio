@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Additional theme key values matching our 3D design system */
+  --color-brand-purple: #915eff;
+  --color-deep-navy: #050816;
+  --color-light-lavender: #aaa6c3;
+  --color-card-purple: #1d1836;
+  --color-dark-slate: #151030;
+  --color-base-dark: #090325;
+  --color-medium-slate: #383e56;
+}
+
+/* Custom global styles for scrollbar and background */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-deep-navy);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-deep-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-dark-slate);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-purple);
+}
+
+.canvas-container {
+  pointer-events: none;
+}
+
+/* Custom 3D card tilt reflection effect */
+.glass-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-glow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s;
+}
+
+.glass-glow:hover::after {
+  left: 125%;
+}
+

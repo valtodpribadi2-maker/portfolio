@@ -1,0 +1,6 @@
+{
+  "name": "3D Portfolio & AI Assistant",
+  "description": "An immersive 3D-themed developer portfolio featuring high-fidelity animations, a tech timeline, and an interactive Gemini-powered AI Assistant Chatbot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
